@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoText Web</title>
+    <script src="https://cdn.jsdelivr.net/npm/hash-wasm@4/dist/argon2.umd.min.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f3f4f6;
+            --surface: #ffffff;
+            --text: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --radius: 8px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: var(--surface);
+            max-width: 600px;
+            width: 100%;
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        h1 { margin: 0; font-size: 1.5rem; }
+
+        .lang-switch {
+            background: none;
+            border: 1px solid var(--border);
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        textarea, input[type="password"], select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        textarea { resize: vertical; min-height: 100px; }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .alg-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .alg-selector select { margin-bottom: 0; width: auto; }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: var(--radius);
+            background-color: var(--primary);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            min-width: 120px;
+        }
+
+        button:hover { background-color: var(--primary-hover); }
+        button:disabled { opacity: 0.7; cursor: not-allowed; }
+
+        .output-container { position: relative; }
+
+        #btnCopy {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            width: auto;
+        }
+        
+        #btnCopy:hover { background-color: var(--bg); }
+
+        .loader {
+            display: none;
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1 id="lblTitle">CryptoText</h1>
+        <button class="lang-switch" id="btnLang" onclick="toggleLanguage()">RU</button>
+    </div>
+
+    <textarea id="inputText" placeholder="Enter text to encrypt or encrypted string to decrypt..."></textarea>
+    <input type="password" id="inputPassword" placeholder="Enter password (key)">
+
+    <div class="alg-selector">
+        <label id="lblAlg">Encryption Algorithm:</label>
+        <select id="selectAlg">
+            <option value="A1">Argon2id (Recommended)</option>
+            <option value="P1">PBKDF2 (Legacy)</option>
+        </select>
+    </div>
+
+    <div class="controls">
+        <button id="btnEncrypt" onclick="handleAction('encrypt')">Encrypt</button>
+        <button id="btnDecrypt" onclick="handleAction('decrypt')">Decrypt</button>
+    </div>
+
+    <div id="loader" class="loader">Processing...</div>
+
+    <div class="output-container">
+        <textarea id="outputText" readonly placeholder="Result will appear here..."></textarea>
+        <button id="btnCopy" onclick="copyToClipboard()">Copy</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
